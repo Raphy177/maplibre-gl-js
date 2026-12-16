@@ -39,8 +39,10 @@ export class Light extends Evented {
             position: this.properties.get('position'),
             color,
             intensity,
+            'shadow-intensity': this.properties.get('shadow-intensity'),
             'ambient-color': ambientColor ?? color,
             'ambient-intensity': Number.isFinite(ambientIntensity) ? ambientIntensity : 1 - intensity,
+            'ground-intensity': this.properties.get('ground-intensity'),
         };
     }
 
