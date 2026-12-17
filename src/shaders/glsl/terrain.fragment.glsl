@@ -21,6 +21,7 @@ vec4 linearToGamma(vec4 color) {
 
 void main() {
     vec4 surface_color = texture(u_texture, vec2(v_texture_pos.x, 1.0 - v_texture_pos.y));
+    surface_color.rgb *= u_ground_light;
 
     // Skip fog blending in globe mode or when fog opacity is zero
     if (!u_is_globe_mode && u_fog_ground_blend_opacity > 0.0 && v_fog_depth > u_fog_ground_blend) {
